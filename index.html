@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KARBONARA — Eco Quest Tier (Demo)</title>
+  <meta name="description" content="KARBONARA - Demo dengan Eco Quest Tier, progress bar gradient, dan mock blockchain." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap" role="main">
+    <header aria-label="Topbar">
+      <div class="brand">
+  <div class="logo circle-logo">
+    <span>🌱</span>
+  </div>
+  <div>
+    <h1>KARBONARA</h1>
+    <small class="muted">Ekonomi Digital Tanpa Jejak Karbon</small>
+  </div>
+</div>
+
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="tab-btn active" data-tab="tab-quests">Nusantara Green Quest</button>
+        <button class="tab-btn" data-tab="tab-tier">Eco Quest Tier</button>
+        <button class="tab-btn" data-tab="tab-market">Marketplace</button>
+        <button class="tab-btn" data-tab="tab-leader">Leaderboard</button>
+      </nav>
+
+      <div style="display:flex;gap:10px;align-items:center">
+  <button id="btnTransport" class="btn icon" title="Simulasi Scan Transport">🎫</button>
+  <button id="themeToggle" class="btn icon" title="Ganti tema">🌙</button>
+  <button id="btnOpenWallet" class="btn">Dompet • <span id="navBalance">0</span>K</button>
+</div>
+
+    </header>
+
+    <!-- TAB PANELS (container for sliding panels) -->
+    <section class="tab-panels">
+      <!-- TAB: Nusantara Green Quest -->
+      <div id="tab-quests" class="tab-panel active">
+        <div class="hero card intro">
+          <h2>Ubah kesadaran jadi aksi — K-Token untuk kontribusi nyata</h2>
+          <p class="muted">KARBONARA menggabungkan blockchain, gamifikasi, dan ekonomi sirkular hijau sehingga setiap aksi ramah lingkungan mendapat nilai ekonomi.</p>
+          <div class="cta-row">
+            <button class="btn" id="startQuestBtn">Mulai Quest</button>
+            <button class="btn ghost" id="learnMore">Pelajari Cara Kerja</button>
+          </div>
+
+          <div style="margin-top:18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <span class="pill" id="communityBadge" style="display: inline-block;" style="padding: 6px 10px;" style="border-radius: 999px" style="background: #f0fff4" style="color: #064e3b" style="font-weight: 700">Klan: —</span>
+          <span class="muted-sm">Leaderboard aktif • <strong id="totalCirculation">29.6K</strong> K beredar</span>
+        </div>
+
+          <div class="features">
+            <div class="feature"><h4>Scan E-Waste (AR)</h4><p class="muted-sm">Unggah foto perangkat, lihat jejak karbon & komponen daur ulang.</p></div>
+            <div class="feature"><h4>Integrasi Transportasi</h4><p class="muted-sm">QR tiket & langkah kaki otomatis dikonversi menjadi K-Token.</p></div>
+            <div class="feature"><h4>Marketplace Transparan</h4><p class="muted-sm">Tukar K-Token jadi voucher, saham simbolis, atau donasi.</p></div>
+          </div>
+        </div>
+
+       
+
+         <aside class="card" aria-label="Wallet and quick tools">
+        <div class="wallet" role="region" aria-label="Dompet">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="muted-sm">Saldo Dompet</div>
+              <div class="balance" id="walletBalance">24 K-Token</div>
+            </div>
+            <div class="mini-actions">
+              <button class="btn small" id="walletSendBtn">Kirim</button>
+              <button class="btn small ghost" id="walletRedeemBtn">Tukar</button>
+            </div>
+          </div>
+
+          <div style="display:grid;gap:8px;margin-top:6px">
+            <div class="calc" aria-label="K-Token Kalkulator">
+              <label for="walk">Jarak berjalan (km)</label>
+              <input type="number" id="walk" min="0" step="0.1" value="1" aria-describedby="walk-helper">
+              <div id="walk-helper" class="muted-sm">Walking = 5 K per km</div>
+
+              <label for="mrt">Jarak MRT (km)</label>
+              <input type="number" id="mrt" min="0" step="0.1" value="5" aria-describedby="mrt-helper">
+              <div id="mrt-helper" class="muted-sm">MRT = 2 K per km</div>
+
+              <label for="bike">Jarak bersepeda (km)</label>
+              <input type="number" id="bike" min="0" step="0.1" value="3" aria-describedby="bike-helper">
+              <div id="bike-helper" class="muted-sm">Bersepeda = 3 K per km</div>
+
+              <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+                <button id="calcBtn" class="btn small">Hitung</button>
+                <div class="badge" id="calcResult">—</div>
+                <button id="saveCalc" class="btn ghost small" title="Tambah ke dompet">Simpan</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px dashed rgba(2,6,23,0.06);margin:12px 0">
+
+        <div>
+          <h4 style="margin:0 0 8px">E-Waste Analyzer (Demo)</h4>
+          <p class="muted-sm">Unggah foto perangkat — demo AR & rekomendasi daur ulang.</p>
+          <input type="file" id="ewasteFile" accept="image/*" aria-label="Unggah foto e-waste">
+          <div style="display:flex;gap:8px;margin-top:10px;align-items:center">
+            <button id="analyzeBtn" class="btn small">Analisis</button>
+            <div id="ewastePreview" class="muted-sm">Belum ada foto</div>
+          </div>
+          <div id="ewasteResult" style="margin-top:10px;font-size:14px;color:var(--muted)"></div>
+        </div>
+      </aside>
+
+        <div class="threecol">
+          <div>
+            <div class="card" id="questsCard">
+              <h3>Nusantara Green Quest</h3>
+              <p class="muted-sm">Bergabung dalam klan, selesaikan quest lokal, raih badge dan K-Token.</p>
+              <div class="quests-list" id="questsList"></div>
+
+              <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+            <label style="flex:1">
+              <small class="muted-sm">Pilih klan</small>
+              <select id="clanSelect">
+                <option value="">— Pilih Klan —</option>
+                <option value="Klan Hijau Nusantara">Klan Hijau Nusantara</option>
+                <option value="Klan Samudera">Klan Samudera</option>
+                <option value="Klan Urban">Klan Urban</option>
+              </select>
+            </label>
+            <button id="joinClanBtn" class="btn small">Gabung</button>
+          </div>
+        </div>
+
+            <div class="card" style="margin-top:14px">
+              <h3>Riwayat Transaksi (Mock Ledger)</h3>
+              <div id="txList" class="muted-sm">Belum ada transaksi.</div>
+              <div style="margin-top:8px"><button id="clearData" class="btn ghost small">Reset Demo</button></div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="card leaderboard">
+              <h4>Leaderboard Klan</h4>
+              <div class="leaderboard-list" id="leaderboardList"></div>
+            </div>
+
+            <div class="card" style="margin-top:12px">
+              <h4>Marketplace</h4>
+              <div class="market-grid">
+                <div class="market-item">
+                  <div><strong>Voucher UMKM</strong><div class="muted-sm">Tukar 100 K → Diskon 25%</div></div>
+                  <div><button class="btn small" data-action="redeem" data-cost="100">Tukar</button></div>
+                </div>
+                <div class="market-item">
+                  <div><strong>Saham Mangrove</strong><div class="muted-sm">Beli saham simbolis (50 K)</div></div>
+                  <div><button class="btn small ghost" data-action="buy" data-cost="50">Beli</button></div>
+                </div>
+                <div class="market-item">
+                  <div><strong>Donasi Terverifikasi</strong><div class="muted-sm">Sumbang (25 K)</div></div>
+                  <div><button class="btn small" data-action="donate" data-cost="25">Donasi</button></div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+
+      <!-- TAB: Eco Quest Tier (NEW) -->
+      <div id="tab-tier" class="tab-panel">
+        <div class="card nusantara-quest">
+          <h3>Eco Quest Tier</h3>
+          <p class="muted-sm">Pilih tier quest sesuai kemampuan. Tiap quest bisa diikuti & memberi reward K-Token. Ada progress bar untuk menunjukkan pencapaian.</p>
+
+          <!-- TABLE / CARDS -->
+          <div class="quest-cards">
+            <!-- Daily -->
+            <div class="quest-card">
+              <div class="quest-meta">
+                <h4>Daily Quest</h4>
+                <p class="muted-sm">Aksi harian sederhana — Upload foto aksi & jawab kuis singkat.</p>
+              </div>
+              <div class="quest-right">
+                <div class="reward">5 - 10 K-Token</div>
+                <div class="progress-wrap">
+                  <div class="progress-label">Progress</div>
+                  <div class="progress-bar" data-value="0">
+                    <div class="progress-fill gradient"></div>
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <button class="btn small follow-quest" data-type="daily" data-min="5" data-max="10">Ikuti Quest</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Weekly -->
+            <div class="quest-card">
+              <div class="quest-meta">
+                <h4>Weekly Quest</h4>
+                <p class="muted-sm">Tantangan mingguan — progress tracking & photo evidence series.</p>
+              </div>
+              <div class="quest-right">
+                <div class="reward">25 - 50 K-Token</div>
+                <div class="progress-wrap">
+                  <div class="progress-label">Progress</div>
+                  <div class="progress-bar" data-value="0">
+                    <div class="progress-fill gradient"></div>
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <button class="btn small follow-quest" data-type="weekly" data-min="25" data-max="50">Ikuti Quest</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Special -->
+            <div class="quest-card">
+              <div class="quest-meta">
+                <h4>Special Campaign</h4>
+                <p class="muted-sm">Event kolaborasi — attendance verification & task completion.</p>
+              </div>
+              <div class="quest-right">
+                <div class="reward">50 - 100 K-Token</div>
+                <div class="progress-wrap">
+                  <div class="progress-label">Progress</div>
+                  <div class="progress-bar" data-value="0">
+                    <div class="progress-fill gradient"></div>
+                  </div>
+                </div>
+                <div style="margin-top:10px">
+                  <button class="btn small follow-quest" data-type="special" data-min="50" data-max="100">Ikuti Quest</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Marketplace (duplicate simple view but kept) -->
+      <div id="tab-market" class="tab-panel">
+        <div class="card">
+          <h3>Marketplace</h3>
+          <p class="muted-sm">Tukar K-Token dengan voucher atau investasi simbolis.</p>
+          <div class="market-grid">
+            <div class="market-item">
+              <div><strong>Voucher UMKM</strong><div class="muted-sm">Tukar 100 K → Diskon 25%</div></div>
+              <div><button class="btn small" data-action="redeem" data-cost="100">Tukar</button></div>
+            </div>
+            <div class="market-item">
+              <div><strong>Saham Mangrove</strong><div class="muted-sm">Beli saham simbolis (50 K)</div></div>
+              <div><button class="btn small ghost" data-action="buy" data-cost="50">Beli</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB: Leaderboard -->
+      <div id="tab-leader" class="tab-panel">
+        <div class="card leaderboard">
+          <h4>Leaderboard Klan</h4>
+          <div class="leaderboard-list" id="leaderboardListAlt"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:20px;text-align:center;color:var(--muted)">
+      <small>Demo UI/UX — semua transaksi disimpan secara lokal. Untuk produksi butuh backend & smart contract.</small>
+    </footer>
+  </div>
+
+  <!-- Toasts -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
